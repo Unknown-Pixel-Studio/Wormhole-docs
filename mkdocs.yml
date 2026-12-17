@@ -1,0 +1,81 @@
+site_name: Wormhole Documentation
+site_description: Seamless graphical and physical portals for the Universal Render Pipeline (URP).
+site_author: Unknown Pixel
+# TODO (set when the docs repo is public):
+# site_url: https://unknown-pixel-studio.github.io/Wormhole-docs/
+repo_url: https://github.com/Unknown-Pixel-Studio/Wormhole-docs
+repo_name: Wormhole-docs
+edit_uri: ""
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.details
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Rendering & shapes:
+      - A free-form portal in under a minute: free-form-portal.md
+      - Portals of different scales: scale-portals.md
+      - Bigger on the inside — sphere portals: sphere-portals.md
+      - Light through portals: light.md
+  - Travel & gameplay:
+      - Unity Starter Assets players: starter-assets.md
+      - Moving portals: moving-portals.md
+      - Placing portals at run time (portal gun): runtime-placement.md
+      - AI navigation through portals: navigation.md
+      - Impossible spaces kit: impossible-spaces.md
+  - Through portals:
+      - Lasers, trails and particles: effects.md
+      - Sound through portals: sound.md
+  - Multiplayer:
+      - Hooks for any netcode: networking.md
+  - Tools:
+      - Seam Validator: seam-validator.md
+      - Diagnostics window: diagnostics.md
+  - Platforms:
+      - Phones and tablets: mobile.md
+      - Virtual reality: vr.md
+  - API reference: api-reference.md
+  - FAQ: faq.md
