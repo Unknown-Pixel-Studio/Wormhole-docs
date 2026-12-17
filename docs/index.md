@@ -4,6 +4,10 @@ Seamless graphical and physical portals for URP.
 
 New here? Start with **[Installation](installation.md)**. Looking for a component? See the **[API reference](api-reference.md)**. Quick answers: **[FAQ](faq.md)**.
 
+See it in action in the **[Feature gallery](features.md)**.
+
+![Wormhole features](img/features/09_all_features.png)
+
 ## Getting started
 
 1. Add **Portal Camera** to the camera that looks through portals.

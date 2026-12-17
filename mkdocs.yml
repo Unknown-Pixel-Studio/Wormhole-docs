@@ -55,6 +55,7 @@ plugins:
 nav:
   - Home: index.md
   - Installation: installation.md
+  - Feature gallery: features.md
   - Rendering & shapes:
       - A free-form portal in under a minute: free-form-portal.md
       - Portals of different scales: scale-portals.md
@@ -62,6 +63,7 @@ nav:
       - Light through portals: light.md
   - Travel & gameplay:
       - Unity Starter Assets players: starter-assets.md
+      - Connecting any character controller: character-controller.md
       - Moving portals: moving-portals.md
       - Placing portals at run time (portal gun): runtime-placement.md
       - AI navigation through portals: navigation.md
