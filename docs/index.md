@@ -6,7 +6,7 @@ New here? Start with **[Installation](installation.md)**. Looking for a componen
 
 See it in action in the **[Feature gallery](features.md)**.
 
-![Wormhole features](img/features/09_all_features.png)
+![Bigger on the inside: a 2 m hut opens onto a vast hall](img/shots/01_bigger_inside.png)
 
 ## Getting started
 

@@ -3,6 +3,8 @@
 **Tools > Wormhole > Seam Validator** checks your own scenes for seams: places where the view changes when a traveller
 crosses a portal.
 
+![The Seam Validator measuring every crossing of a scene](img/shots/09_editor.png)
+
 ## How it measures
 
 In Play Mode, for each linked portal of the open scenes (or the selected ones), a copy of the scene's camera, with its

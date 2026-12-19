@@ -2,6 +2,8 @@
 
 Add **Portal Audio Source** next to an AudioSource (3D, Spatial Blend 1) to hear it through portals.
 
+![Raycasts and audio go through portals](img/shots/06_effects_sound.png)
+
 ## How it works
 
 For each portal near the listener whose linked portal is near the source, a copy of the source plays at the source's

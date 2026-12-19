@@ -3,7 +3,7 @@
 A sphere portal is a ball you look into and walk into. Its inside is the inside of another sphere, which can stand in
 the middle of a space much larger than the ball: a 3 m sphere in a meadow that holds a 24 m hall.
 
-![A sphere portal that is bigger on the inside](img/features/03_bigger_inside.png)
+![A whole world inside a snow globe](img/shots/05_sphere.png)
 
 ## Set up
 

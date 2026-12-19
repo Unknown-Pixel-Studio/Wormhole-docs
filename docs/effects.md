@@ -3,7 +3,7 @@
 Three components and one query keep effects continuous through portals. They work with flat portals of any shape,
 scale portals and sphere portals.
 
-![Lasers and particles through a portal](img/features/08_lasers_particles.png)
+![Lasers and sound through portals](img/shots/06_effects_sound.png)
 
 ## Rays: PortalRaycast
 

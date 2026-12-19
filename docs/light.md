@@ -4,7 +4,7 @@ A light in front of a portal lights the other side through the opening, in the o
 into a portal makes a pool of light on the floor past the other end, a lamp next to a door lights the room it opens
 on.
 
-![Coloured light through a portal](img/features/06_light.png)
+![The sun lights a dark room through a portal](img/shots/07_light.png)
 
 1. Add **Portal Light** (Add Component > Wormhole > Portal Light) to a point, spot or directional light.
 2. That's it: every portal the light reaches shines it out of its linked portal.

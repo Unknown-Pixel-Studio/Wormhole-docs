@@ -3,6 +3,8 @@
 Ready-made spaces that cannot exist, built from boxes and portals. Create them from **GameObject > Wormhole >
 Impossible Spaces**, or from code with `ImpossibleSpaces`.
 
+![Bigger On The Inside: a hut that opens onto a vast hall](img/shots/01_bigger_inside.png)
+
 | Space | What it is |
 | --- | --- |
 | **Bigger On The Inside** | A 3 m hut whose door opens into a 16 m room. The same door leads back out. |

@@ -2,7 +2,6 @@
 
 Portals can move, turn and change scale while the game runs: on platforms, doors, vehicles, or with **Portal Mover**.
 
-![Moving portals](img/features/04_moving_portals.png)
 
 ## What moving changes
 

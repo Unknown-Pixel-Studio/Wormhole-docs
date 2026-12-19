@@ -3,7 +3,6 @@
 `PortalPlacement` puts a portal where a ray hits, as a portal gun does. It works on plain walls, floors and ceilings
 with no hole cut in them.
 
-![Portals placed at run time with a portal gun](img/features/05_portal_gun.png)
 
 ```csharp
 using UnknownPixel.Wormhole;

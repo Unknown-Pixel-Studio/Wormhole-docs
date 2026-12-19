@@ -4,6 +4,8 @@ Give the two portals of a pair different uniform scales (the scale of the portal
 changes size: a 0.5-scale portal linked to a 2-scale portal makes everything coming out four times bigger, and
 everything going back four times smaller.
 
+![Giant on one side, die-sized on the other](img/shots/04_scale.png)
+
 - Keep the scale uniform (x = y = z). Set the opening itself with **Size**; the opening in the world is
   Size x scale. The validator reports a non-uniform scale as an error.
 - The view through the portal is the other world seen at the pair's scale, with no seam on the outline.

@@ -1,54 +1,82 @@
 # Feature gallery
 
-A tour of what Wormhole does, straight from the demo scenes. Every shot is a real play-mode frame —
-seamless portals, physics, lasers, AI and light all render live.
-
-![All features](img/features/09_all_features.png)
-
-## Physics & grab / throw
-
-Rigidbodies cross portals with their momentum intact; grab, throw and push objects straight through.
-
-![Physics and grab/throw](img/features/01_physics_grab_throw.png)
-
-## Portal shapes
-
-Rectangle, oval, gothic arch, torn hole, giant arch — any shape, each with its own destination.
-
-![Portal shapes](img/features/02_shapes.png)
+A tour of what Wormhole does. Every shot is a real play-mode frame rendered by the package; the editor shot is the
+Seam Validator measuring a scene.
 
 ## Bigger on the inside
 
-A 3 m sphere portal that contains a whole room — impossible interiors with no camera tricks.
+A 2 m hut opens onto a vast hall: impossible interiors with no camera tricks.
 
-![Bigger on the inside](img/features/03_bigger_inside.png)
+![Bigger on the inside](img/shots/01_bigger_inside.png)
 
-## Moving portals
+## Physics through portals
 
-Portals translate and rotate in real time; travellers, lasers and light follow them.
+Rigidbodies cross with their momentum, and objects are cut cleanly at the opening.
 
-![Moving portals](img/features/04_moving_portals.png)
+![Physics through portals](img/shots/02_dominoes.png)
 
-## Portal gun
+## Any angle, any surface
 
-Place two linked portals on any wall at run time.
+In through the floor, out of the wall: portals work at any orientation.
 
-![Portal gun](img/features/05_portal_gun.png)
+![Any angle, any surface](img/shots/03_physics.png)
+
+## Scale portals
+
+Giant on one side, die-sized on the other: what crosses changes size.
+
+![Scale portals](img/shots/04_scale.png)
+
+## Sphere portals
+
+A whole world inside a snow globe.
+
+![Sphere portals](img/shots/05_sphere.png)
+
+## Lasers and sound
+
+Raycasts, lasers and audio go through portals.
+
+![Lasers and sound](img/shots/06_effects_sound.png)
 
 ## Light through portals
 
-Coloured light is transmitted through the opening and pools on the floor on the far side.
+The sun shines through the opening and lights a dark room.
 
-![Light through portals](img/features/06_light.png)
+![Light through portals](img/shots/07_light.png)
 
 ## AI navigation
 
-NavMesh agents path across linked rooms and walk through the portals.
+NavMesh agents find paths through portals and walk through them.
 
-![AI navigation](img/features/07_ai_navigation.png)
+![AI navigation](img/shots/08_navigation.png)
 
-## Lasers & particles
+## Seam Validator
 
-Beams are redirected through the opening and particles spark as they cross.
+Measures every crossing of your scenes in the editor.
 
-![Lasers and particles](img/features/08_lasers_particles.png)
+![Seam Validator](img/shots/09_editor.png)
+
+## Built for mobile
+
+60 fps on a Huawei P20 with the mobile profile.
+
+![Built for mobile](img/shots/10_performance.png)
+
+## Any shape
+
+Rectangle, ellipse, arch or your own polygon.
+
+![Any shape](img/shots/11_shapes.png)
+
+## Seamless
+
+No pop, no flicker when you cross.
+
+![Seamless](img/shots/12_seamless.png)
+
+## Recursive views
+
+Portals seen through portals.
+
+![Recursive views](img/shots/13_recursion.png)
