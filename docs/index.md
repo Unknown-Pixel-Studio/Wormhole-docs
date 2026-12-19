@@ -31,6 +31,8 @@ See it in action in the **[Feature gallery](features.md)**.
 - [Moving portals](moving-portals.md)
 - [Impossible spaces kit](impossible-spaces.md)
 - [Unity Starter Assets players](starter-assets.md)
+- [Connecting any character controller](character-controller.md)
+- [Wormhole for AI coding agents](ai-agents.md)
 - [Diagnostics window](diagnostics.md)
 - [Phones and tablets](mobile.md)
 - [Virtual reality](vr.md)

@@ -3,6 +3,8 @@
 Three components and one query keep effects continuous through portals. They work with flat portals of any shape,
 scale portals and sphere portals.
 
+![Lasers and particles through a portal](img/features/08_lasers_particles.png)
+
 ## Rays: PortalRaycast
 
 `PortalRaycast.Raycast` is `Physics.Raycast` through portals. It is for lasers, line of sight, bullets and AI

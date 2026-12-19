@@ -64,6 +64,7 @@ nav:
   - Travel & gameplay:
       - Unity Starter Assets players: starter-assets.md
       - Connecting any character controller: character-controller.md
+      - Wormhole for AI coding agents: ai-agents.md
       - Moving portals: moving-portals.md
       - Placing portals at run time (portal gun): runtime-placement.md
       - AI navigation through portals: navigation.md

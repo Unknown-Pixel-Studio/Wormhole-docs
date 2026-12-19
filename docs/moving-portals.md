@@ -2,6 +2,8 @@
 
 Portals can move, turn and change scale while the game runs: on platforms, doors, vehicles, or with **Portal Mover**.
 
+![Moving portals](img/features/04_moving_portals.png)
+
 ## What moving changes
 
 - **Crossings are relative to the portal.** A traveller is taken through when it goes from the front of the opening to

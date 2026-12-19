@@ -3,6 +3,8 @@
 Two components let NavMesh agents find and walk paths through portals. Unity's AI module is all they need; the AI
 Navigation package (NavMeshSurface) is only one way to bake the NavMesh.
 
+![NavMesh agents walking through portals](img/features/07_ai_navigation.png)
+
 ## Portal Nav Link
 
 Add **Portal Nav Link** to one portal of a pair (**Add Component > Wormhole > Portal Nav Link**). In Play Mode it adds a

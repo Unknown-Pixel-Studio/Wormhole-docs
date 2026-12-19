@@ -19,6 +19,8 @@
 7. **Check.** The inspector lists set-up problems (unlinked, scaled transform, missing rim, unbaked mask, amplitude
    too large...). *Tools > Wormhole > Validate Scene* checks every portal of the open scenes.
 
+![Portal shapes](img/features/02_shapes.png)
+
 Press Play and walk through. Everything above is undoable.
 
 The outline animation runs on `WormholeClock`: pause it with `WormholeClock.Paused = true`, or set
