@@ -18,6 +18,10 @@ and right, up and down: 25 poses per portal. The two frames are compared where t
 has a **visible seam** when more than **Visible above** percent of those pixels differ by more than **Pixel threshold**
 (0 to 255, on any colour channel).
 
+Each pixel is compared with the closest of the 3 x 3 pixels around it: a shift of one pixel is not a seam.
+
+Enter Play Mode and press **Measure**. Tick **Selected portals only** to limit it to the selection.
+
 The window lists the poses, with the share of differing pixels, the mean difference and the 99.9th percentile.
 **Frame** moves the Scene view to the pose, and **Image** opens the saved picture: the frame before, the frame after,
 and their difference (x4) inside the opening. The eight worst poses are saved with `seam_report.txt` in the
@@ -38,7 +42,7 @@ and their difference (x4) inside the opening. The eight worst poses are saved wi
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Distance | 1 mm | How far before and past the opening the two frames are taken. Larger values add parallax. |
+| Distance (m) | 0.0001 (0.1 mm) | How far before and past the opening the two frames are taken. Larger values add parallax. |
 | Settle frames | 3 | Frames rendered at each pose before reading (temporal anti-aliasing, auto exposure). |
 | Pixel threshold | 16 | Difference, 0 to 255, from which a pixel counts as different. |
 | Visible above | 0.1% | Share of differing pixels that makes a seam visible. |

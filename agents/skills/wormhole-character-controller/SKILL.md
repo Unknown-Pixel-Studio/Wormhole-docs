@@ -38,7 +38,7 @@ Put an `IPortalTraveller` on the same GameObject. It replaces the default telepo
 
 1. **Move the body** — disable the `CharacterController`, `transform.SetPositionAndRotation(t.TransformPoint(pos), Quaternion.Euler(0, yaw + t.YawDelta, 0))`, re-enable it.
 2. **Carry aim** — add `t.YawDelta` (degrees) to the controller's cached look-yaw field.
-3. **Carry momentum** — `t.Transform.MultiplyVector(velocity)`, zero Y, and **re-apply it the next
+3. **Carry momentum** — `t.Transform.MultiplyVector(velocity)`, and **re-apply it the next
    frame** (not inside the handler): the exit walls are still resolving and many controllers read speed
    from `CharacterController.velocity`, which would see the warp as a huge jump.
 4. **Scale portals** — if `t.Scale != 1`, the traveller is scaled after the handler returns; map your
@@ -59,7 +59,7 @@ AGENTS.md §4 or the Examples file and change only the controller type and the c
 
 ## Gotchas (all load-bearing)
 
-- Disable a `CharacterController` around `SetPosition`, or the move is ignored.
+- Disable a `CharacterController` around `SetPositionAndRotation`, or the move is ignored.
 - Re-apply carried velocity **next frame**, not in the handler.
 - Yaw-only controllers ⇒ **upright portals only** (floor/ceiling/tilted need a controller that takes an
   arbitrary rotation; apply `t.Rotation`).

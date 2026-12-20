@@ -21,8 +21,8 @@ No. The core works with any camera through **Portal Camera**. Cinemachine 3 is o
 
 ## Do I need the Input System?
 
-The core does not require it. The included demo player uses Unity's Input System; your own controller can use any input
-system.
+The package installs it, because the demo scenes use it. Wormhole itself reads no input: your own controller can use any
+input system.
 
 ## Can a static (non-player) camera show portals?
 
@@ -45,8 +45,8 @@ GameObjects sample. See [Multiplayer](networking.md).
 
 ## How is performance?
 
-Traversal, slicing, particles and mesh cuts run on Burst jobs; portal views are reused for small or distant portals,
-render targets are pooled, and there is no per-frame allocation. Tune with quality profiles and the
+Traversal, slicing, particles and mesh cuts run on Burst jobs, render targets are pooled, and there is no per-frame
+allocation in steady state. Views of portals that are small on screen can be reused from one frame to the next. Tune with quality profiles and the
 [Diagnostics window](diagnostics.md).
 
 ## Is the source included?

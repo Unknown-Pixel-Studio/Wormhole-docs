@@ -1,7 +1,7 @@
 # Unity Starter Assets players
 
-Wormhole works with Unity's Starter Assets First Person and Third Person controllers without changing them. Every
-demo scene uses the First Person controller (`PlayerCapsule`).
+Wormhole works with Unity's Starter Assets First Person and Third Person controllers without changing them. The
+demo scenes have a small player of their own (`DemoFirstPersonPlayer`), so they run without Starter Assets.
 
 ## Setting up a First Person player
 

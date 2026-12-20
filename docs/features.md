@@ -59,7 +59,7 @@ Measures every crossing of your scenes in the editor.
 
 ## Built for mobile
 
-60 fps on a Huawei P20 with the mobile profile.
+58 to 60 fps on a Huawei P20 Pro with the mobile profile.
 
 ![Built for mobile](img/shots/10_performance.png)
 

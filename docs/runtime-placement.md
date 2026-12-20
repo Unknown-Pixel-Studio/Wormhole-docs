@@ -5,6 +5,7 @@ with no hole cut in them.
 
 
 ```csharp
+using UnityEngine;
 using UnknownPixel.Wormhole;
 
 [SerializeField] Portal m_Blue;
@@ -27,7 +28,8 @@ void Shoot()
 - **Fit.** The whole opening, plus `Edge Margin`, must lie on flat surface. If it does not, the portal moves away from
   the edges, corners and anything standing on the surface, up to `Max Shift` from the aimed point. Surfaces made of
   several colliders work if they are flush (within `Flatness`).
-- **The other portal.** The linked portal is pushed aside when the two would overlap on the same surface.
+- **The other portal.** The portal being placed is moved aside when it would overlap the linked one on the same surface
+  (`Overlaps` when there is no room within `Max Shift`).
 - **Refused surfaces.** Only layers in `Surfaces` take portals. For finer rules, set `Accepts` to your own test, for
   example `settings.Accepts = c => !c.CompareTag("NoPortal")`.
 - **Placing.** The surface's colliders become the portal's **Wall Colliders**: travellers go through the surface near

@@ -21,7 +21,10 @@
 
 ![Rectangle, ellipse, arch or your own polygon](img/shots/11_shapes.png)
 
+8. **Camera and player.** Add **Portal Camera** to the camera that renders the scene, and **Portal Traveller** to the
+   player (for a first-person player, set its **Probe** to the camera).
+
 Press Play and walk through. Everything above is undoable.
 
-The outline animation runs on `WormholeClock`: pause it with `WormholeClock.Paused = true`, or set
+The outline animation runs on `WormholeClock` (namespace `UnknownPixel.Wormhole.Core`): pause it with `WormholeClock.Paused = true`, or set
 `WormholeClock.Now` to put every portal at the same time (replays, networking).

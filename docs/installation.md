@@ -6,7 +6,7 @@
 - **Universal Render Pipeline (URP) 17.0.4 or newer**, with Render Graph enabled. Wormhole is URP only — the Built-in
   Render Pipeline and HDRP are not supported.
 - **Burst, Collections and Mathematics** — installed automatically with the package.
-- **Input System** and **AI Navigation** — installed automatically; used by the demo player and the NavMesh links.
+- **Input System** and **AI Navigation** — installed automatically; used by the demo scenes.
 
 ### Rendering paths
 

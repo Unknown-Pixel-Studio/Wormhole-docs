@@ -18,7 +18,8 @@ everything going back four times smaller.
 - `Portal.ScaleToLinked` gives the factor from scripts.
 
 Gravity, jump height and walking speeds are game values: scale them in your controller with
-`PortalTeleport.Scale` if the game needs it (the demo player scales its height, eyes and walking speed).
+`PortalTeleport.Scale` if the game needs it (the demo player's height and eyes follow its transform; its walking speed
+does not change).
 
 The Demo_Shapes scene has a scale pair: the small golden arch (0.5) on the main path opens on the giant arch (2)
 in the second courtyard.

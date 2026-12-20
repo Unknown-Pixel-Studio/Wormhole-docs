@@ -24,7 +24,8 @@ do the rest.
 
 ## What to know
 
-- The component drives the AudioSource's volume: set **Volume** on the component, not on the AudioSource.
+- The component drives the AudioSource's volume while it runs. Set the starting volume on the AudioSource; to change it
+  in play, set `PortalAudioSource.Volume` from a script, not `AudioSource.volume`.
 - Copies follow the clip, play state, time (within 50 ms), volume, pitch, rolloff, spread, priority and mixer group.
 - For one-shot sounds, call `PortalAudioSource.PlayOneShot` instead of `AudioSource.PlayOneShot`, so the copies play
   them too.

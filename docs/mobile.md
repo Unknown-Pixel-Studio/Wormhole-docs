@@ -3,7 +3,7 @@
 Wormhole runs on URP's mobile renderers. Each portal seen renders the scene once more, so on phones the portal
 views are the first thing to budget.
 
-![60 fps on a Huawei P20](img/shots/10_performance.png)
+![58 to 60 fps on a Huawei P20 Pro](img/shots/10_performance.png)
 
 ## Mobile quality profile
 

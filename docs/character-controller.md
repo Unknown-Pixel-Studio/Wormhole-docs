@@ -63,7 +63,7 @@ Methods: `ResetCrossing()`, `TeleportThrough(Portal, int seq = -1)`, `RefreshBou
 ### `IPortalTraveller` (implement only when the controller caches state)
 
 Put it on the **same GameObject** as the `PortalTraveller`. When present it **replaces** the default
-teleport — you now own moving the controller.
+teleport — you now own moving the controller (except a non-kinematic Rigidbody, already moved when it is called).
 
 ```csharp
 public interface IPortalTraveller
@@ -83,10 +83,10 @@ public interface IPortalTraveller
 | `Scale` | Uniform scale through the pair (`1` unless the two portals differ in size). |
 | `TransformPoint` / `TransformDirection` / `TransformRotation` | Map a world position / direction / rotation. |
 
-## 4. The adapter template (copy, rename, fill two lines)
+## 4. The adapter template (copy, rename, fill the marked lines)
 
 This is the whole pattern. It works for **any** controller that exposes (or lets you reach) a cached
-**look-yaw** and a **velocity**. The two `// >>>` lines are the only project-specific part.
+**look-yaw** and a **velocity**. The lines marked `// >>>` are the only project-specific part.
 
 ```csharp
 using UnityEngine;
@@ -108,7 +108,7 @@ public sealed class MyControllerPortalTraveller : MonoBehaviour, IPortalTravelle
 
     public void OnPortalTeleport(in PortalTeleport teleport)
     {
-        // 1. Move the body. A CharacterController fights SetPosition, so disable it around the move.
+        // 1. Move the body. A CharacterController fights a direct move, so disable it around the move.
         Vector3 position = teleport.TransformPoint(transform.position);
         float yaw = transform.eulerAngles.y + teleport.YawDelta;
         bool wasEnabled = m_Cc.enabled;
@@ -119,15 +119,13 @@ public sealed class MyControllerPortalTraveller : MonoBehaviour, IPortalTravelle
         // 2. Carry the look direction: add the portal's yaw to the controller's cached angle.
         m_Controller.LookYaw += teleport.YawDelta;        // >>> your controller's cached yaw field
 
-        // 3. Carry momentum: rotate the horizontal velocity into the exit frame, reapply next frame
+        // 3. Carry momentum: rotate the velocity into the exit frame, reapply next frame
         //    (so walls around the exit don't eat it, and the controller doesn't read the warp as speed).
-        Vector3 v = teleport.Transform.MultiplyVector(m_Controller.Velocity); // >>> cached velocity
-        v.y = 0f;
+        Vector3 v = teleport.Transform.MultiplyVector(m_Controller.Velocity); // >>> your cached velocity
         m_PendingVelocity = wasEnabled ? v : (Vector3?)null;
 
-        // 4. Scale portals only: resize self if the pair scales (colliders/child cameras scale with it).
-        if (!Mathf.Approximately(teleport.Scale, 1f))
-            transform.localScale *= teleport.Scale;
+        // 4. Scale portals: nothing to do here. PortalTraveller scales the transform after this returns, and v is
+        //    already scaled. Multiply only the other speeds or sizes you cache by teleport.Scale.
     }
 
     void Update()
@@ -137,6 +135,7 @@ public sealed class MyControllerPortalTraveller : MonoBehaviour, IPortalTravelle
             Vector3 p = transform.position;        // keep the frame's travel distance, not the warp
             m_Cc.Move(v * Time.deltaTime);
             m_Cc.enabled = false; transform.position = p; m_Cc.enabled = true;
+            m_Controller.Velocity = v;             // >>> your cached velocity
         }
         m_PendingVelocity = null;
     }
@@ -149,10 +148,12 @@ public sealed class MyControllerPortalTraveller : MonoBehaviour, IPortalTravelle
 
 ### No CharacterController?
 
-Drop the `m_Cc` toggling and just `transform.SetPositionAndRotation(position, rotation)`. For a Rigidbody
-controller set `rb.position`/`rb.rotation` too and map the velocity with
-`teleport.Transform.MultiplyVector(rb.velocity)` — but a **non-kinematic Rigidbody needs no adapter at
-all** (§1).
+Drop the `m_Cc` toggling and just `transform.SetPositionAndRotation(position, rotation)`.
+
+- **Kinematic Rigidbody**: also set `rb.position` and `rb.rotation`.
+- **Non-kinematic Rigidbody**: its pose and velocity are already mapped when `OnPortalTeleport` is called; do not
+  move it or touch its velocity. Add an adapter only if the controller caches its look angle, and only add
+  `teleport.YawDelta` to that angle.
 
 ### Can't reach the controller's cached state?
 
@@ -168,7 +169,7 @@ Don't add an adapter. Let the default teleport move the transform and subscribe 
 
 ## 6. Gotchas (all load-bearing)
 
-- **Disable a `CharacterController` around `SetPosition`** or the move is ignored.
+- **Disable a `CharacterController` around `SetPositionAndRotation`** or the move is ignored.
 - **Re-apply velocity the next frame**, not inside `OnPortalTeleport`: the exit walls are still being
   resolved, and many controllers derive speed from `CharacterController.velocity`, which would read the
   teleport as a huge jump.
@@ -181,7 +182,7 @@ Don't add an adapter. Let the default teleport move the transform and subscribe 
 
 ## 7. Worked reference
 
-This pattern is exactly what the shipped Starter Assets integration does for Unity's First/Third Person
-controllers — the integration every demo scene uses, so it is runtime-proven. A self-contained,
+The shipped Starter Assets integration follows the same pattern for Unity's First/Third Person controllers. A
+self-contained,
 compile-checked example controller and adapter ship in the package under
 `Documentation~/Examples/CustomControllerPortalTraveller`.

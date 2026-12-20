@@ -26,12 +26,16 @@ relative to the centre. A ball of a different transform scale from the far end s
   geometry between the viewer and the far sphere is discarded per pixel, so objects right beside the far sphere
   never show at the ball's edge. Shadows, SSAO and the other screen-space effects stay those of the regular view.
   This needs the Wormhole clip in the shaders of what stands near the far sphere: URP Lit and Unlit materials are
-  converted for the view automatically, the Wormhole sliced shaders and URP Lit terrains clip as they are. A Shader
-  Graph (or hand-written shader) that applies the **Wormhole Clip** node (or `WormholeClip` and `WormholeSphereClip`
-  from Wormhole.hlsl) declares it with a Float property whose reference is `_WormholeClipping`. When geometry in
+  converted for the view automatically, the Wormhole sliced shaders and URP Lit terrains clip as they are. Your
+  own shaders can clip too, see below. When geometry in
   front of the far sphere uses another shader, that view falls back to the plane touching the far sphere on the viewer's side (geometry beside the
   sphere, nearer than it, can then show at the ball's edge). **Oblique Clipping** on the far end forces the
   fallback.
+- **Your own shaders.** In a Shader Graph, add a **Custom Function** node: Type *File*, Source
+  `Packages/com.unknownpixel.wormhole/Shaders/ShaderGraph/WormholeClipNode.hlsl`, Name `WormholeClip`, input
+  `PositionWS` (Vector3, from a Position node in World space), output `Mask` (Float). Multiply Alpha by Mask, with Alpha
+  Clipping on and a threshold of 0.5. A hand-written shader calls `WormholeClip` and `WormholeSphereClip` from
+  Wormhole.hlsl. Either way, declare a Float property whose reference is `_WormholeClipping`.
 - **Objects crossing the surface** are cut by the sphere: the part still outside stays in place, the part inside
   shows in the far space (a copy cut by the far sphere), before and after the object's centre crosses. Bodies get a
   ghost in the far space while they cross: what the part inside hits there (the floor, other bodies) pushes the

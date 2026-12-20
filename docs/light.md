@@ -10,8 +10,9 @@ on.
 2. That's it: every portal the light reaches shines it out of its linked portal.
 
 Adding the component also adds the **Behind Portal** Rendering Layer to the project (Project Settings > Tags and
-Layers > Rendering Layers), if it is missing; keep **Rendering Layers** on in the URP asset (Lighting section). The
-inspector warns when either is off (see below).
+Layers > Rendering Layers), if it is missing. Turn on **Use Rendering Layers** in the URP asset (Lighting section; show
+the additional properties if you do not see it). The inspector warns when the layer is missing, and
+**Tools > Wormhole > Diagnostics** also warns when Use Rendering Layers is off.
 
 ## How it works
 
@@ -32,7 +33,7 @@ with a few raycasts), so the sunlight lands where the sun's own would, and as br
   light lights that layer too, relayed lights do not. A renderer reaching across the exit's plane (one floor running
   under the wall, out on both sides) cannot be moved: its part behind the wall takes the relayed light too. Split it
   at the wall.
-- **Forward and Forward+**: standard URP lights, no renderer feature, nothing to set up.
+- **Every rendering path**: standard URP lights, no renderer feature to add.
 
 ## Quality profile
 
@@ -57,7 +58,9 @@ Measured in the editor in Demo_Light (three gates: sun, point lamp, spot lamp; f
 
 - Light goes through one portal (a light through two portals in a row is not relayed twice).
 - Sphere portals do not relay light.
-- Baked and mixed lighting is not relayed: only realtime lights.
+- Use it on Realtime lights: baked lighting does not go through portals, and the component does not check the light's
+  Mode.
+- At most 4 relayed lights shine out of one portal, whatever Max Lights Through Portals says.
 - The cone of a spot light standing for a sun cannot be narrower than about 5 degrees (URP's spot falloff): the cookie
   makes up for it, the light stays even.
 

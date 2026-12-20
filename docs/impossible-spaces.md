@@ -24,8 +24,8 @@ levels.
 
 ## Options
 
-- **Floor, Walls, Accent**: materials. Accent is used for the second place: the large room, or room B. When empty, the
-  render pipeline's default material is used.
+- **Floor, Walls, Accent**: materials. Accent is used for the second place: the large room, or room B. Empty
+  Walls: the render pipeline's default material. Empty Floor or Accent: the Walls material.
 - **WallThickness**, **DoorSize**.
 - **OuterSize / InnerSize** (hut, room), **CorridorSize** (length, height, width), **RoomSize** (each overlapping
   room).

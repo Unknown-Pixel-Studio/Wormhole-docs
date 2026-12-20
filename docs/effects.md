@@ -11,6 +11,10 @@ scale portals and sphere portals.
 perception.
 
 ```csharp
+using System.Collections.Generic;
+using UnityEngine;
+using UnknownPixel.Wormhole;
+
 var pieces = new List<PortalRaySegment>();
 if (PortalRaycast.Raycast(eye.position, eye.forward, 50f, out PortalRayHit hit, pieces))
 {

@@ -43,7 +43,7 @@ then animate to the target over the time left.
 
 ## Animated outlines
 
-Organic outlines move with `WormholeClock.Now`, which can be set: send the server's value when a player joins (and
+Organic outlines move with `WormholeClock.Now` (namespace `UnknownPixel.Wormhole.Core`), which can be set: send the server's value when a player joins (and
 now and then) so the outlines, and Live Edge crossings that follow the drawn edge, match everywhere.
 
 ## What is not replicated
