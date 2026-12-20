@@ -8,6 +8,20 @@
 - **Burst, Collections and Mathematics** — installed automatically with the package.
 - **Input System** and **AI Navigation** — installed automatically; used by the demo player and the NavMesh links.
 
+### Rendering paths
+
+Wormhole works in every rendering path of URP:
+
+| Rendering path | Unity 6000.0 | Unity 6000.3 | Unity 6000.6 |
+| --- | --- | --- | --- |
+| Forward | Yes | Yes | Yes |
+| Forward+ | Yes | Yes | Yes |
+| Deferred | Yes | Yes | Yes |
+| Deferred+ | Not in this Unity version | Yes | Yes |
+
+Each combination was tested on Windows with the ten demo scenes: every path draws the same picture as Forward (under 1%
+of the pixels differ) and the [Seam Validator](seam-validator.md) measures the same within one pose.
+
 !!! note "Tested platforms"
     Wormhole is tested on **Windows** (Mono and IL2CPP) and **Android** (IL2CPP, Vulkan). **VR is tested only in
     simulation** (Unity Mock HMD, single-pass instanced and multiview); **real headsets are not verified yet**. Other
