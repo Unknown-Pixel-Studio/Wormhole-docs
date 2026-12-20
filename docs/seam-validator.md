@@ -3,7 +3,7 @@
 **Tools > Wormhole > Seam Validator** checks your own scenes for seams: places where the view changes when a traveller
 crosses a portal.
 
-![The Seam Validator measuring every crossing of a scene](img/shots/09_editor.png)
+![The Seam Validator window, which measures seams at 25 poses per portal](img/shots/09_editor.png)
 
 ## How it measures
 
