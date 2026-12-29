@@ -43,18 +43,6 @@ and sweep objects through — see [Moving portals](moving-portals.md).
 Wormhole exposes stable ids and replayable teleport and opening events for any netcode, with a tested Netcode for
 GameObjects sample. See [Multiplayer](networking.md).
 
-## Does my camera's post-processing apply to what is seen through a portal?
-
-Yes. The portal views render without post-processing, and your camera applies its own post-processing (Volumes,
-color grading, exposure, bloom, vignette) to its whole image, the inside of the opening included. What you see through
-a portal is therefore graded with the Volumes active where the camera stands, not those around the other portal.
-
-If the two sides of a pair use different Volumes (an outdoor grade on one side, a darker indoor grade on the other),
-the view through the opening changes look at the moment the camera crosses. Keep the same post-processing around both
-portals of a pair, or blend the local Volumes towards a shared setting as the camera gets close to the portal, for
-example with local Volumes and a blend distance, so both sides look the same when it crosses. The
-[Seam Validator](seam-validator.md) shows such a difference over the whole opening.
-
 ## How is performance?
 
 Traversal, slicing, particles and mesh cuts run on Burst jobs, render targets are pooled, and there is no per-frame
