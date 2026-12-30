@@ -62,6 +62,7 @@ nav:
       - Portals of different scales: scale-portals.md
       - Bigger on the inside — sphere portals: sphere-portals.md
       - Light through portals: light.md
+      - Post-processing through portals: post-processing.md
   - Travel & gameplay:
       - Unity Starter Assets players: starter-assets.md
       - Connecting any character controller: character-controller.md

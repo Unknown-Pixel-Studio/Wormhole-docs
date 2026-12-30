@@ -29,8 +29,11 @@ and their difference (x4) inside the opening. The eight worst poses are saved wi
 
 ## Reading the results
 
-- **Lighting, fog or post-processing** that differ on the two sides show as a difference over the whole opening.
-  Volumes and lights must match around both portals of a pair.
+- **Lighting or fog** that differ on the two sides show as a difference over the whole opening. Lights and fog must
+  match around both portals of a pair.
+- **Post-processing**: color grading that differs is corrected by **Match Post-Processing** (see
+  [Post-processing through portals](post-processing.md)); screen effects (bloom, vignette...) stay the camera's: the
+  Post-Processing Fade (on by default) makes both sides meet at the opening, and with the fade at 0 they must match.
 - **Geometry** that is not the same on both sides near the opening (a wall that continues on one side only, a floor at
   another height) shows as shapes in the difference image.
 - **Frames around the portals** are lit by their own side and differ by design: **Ignore frames** (on by default)

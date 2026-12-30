@@ -28,6 +28,7 @@ See it in action in the **[Feature gallery](features.md)**.
 - [Lasers, trails and particles through portals](effects.md)
 - [Sound through portals](sound.md)
 - [Light through portals](light.md)
+- [Post-processing through portals](post-processing.md)
 - [Moving portals](moving-portals.md)
 - [Impossible spaces kit](impossible-spaces.md)
 - [Unity Starter Assets players](starter-assets.md)
